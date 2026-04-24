@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sundevs — UI Design Guidelines</title>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap">
+  <style>
+    :root {
+      --color-primary:        #1d2534;
+      --color-primary-hover:  #2a3550;
+      --color-primary-soft:   rgba(29,37,52,0.08);
+      --color-primary-10:     rgba(29,37,52,0.10);
+
+      --color-error:          hsl(342,68%,51%);
+      --color-error-soft:     hsla(342,68%,51%,0.13);
+      --color-error-text:     hsl(342,70%,43%);
+
+      --color-success:        hsl(160,88%,27%);
+      --color-success-soft:   hsla(160,88%,27%,0.14);
+      --color-success-text:   hsl(160,98%,22%);
+
+      --color-warning:        hsl(48,100%,50%);
+      --color-warning-soft:   hsla(48,100%,50%,0.25);
+      --color-warning-text:   hsl(32,100%,30%);
+
+      --color-bg:             #eef0f5;
+      --color-surface:        #ffffff;
+
+      --color-text-primary:   rgba(29,37,52,0.98);
+      --color-text-secondary: rgba(29,37,52,0.65);
+      --color-text-tertiary:  rgba(29,37,52,0.45);
+      --color-text-disabled:  rgba(29,37,52,0.28);
+      --color-border:         rgba(29,37,52,0.10);
+      --color-border-strong:  rgba(29,37,52,0.20);
+
+      --font:       'Satoshi', system-ui, ui-sans-serif, sans-serif;
+
+      --fs-xs:  0.75rem;
+      --fs-s:   0.875rem;
+      --fs-m:   0.9375rem;
+      --fs-l:   1.0625rem;
+      --fs-xl:  1.25rem;
+      --fs-xxl: 1.5rem;
+      --fs-xxxl:2rem;
+
+      --r-s:    5px;
+      --r-m:    7px;
+      --r-l:    12px;
+      --r-full: 9999px;
+
+      --sp-xs:  0.25rem;
+      --sp-s:   0.5rem;
+      --sp-m:   1rem;
+      --sp-l:   1.5rem;
+      --sp-xl:  2.5rem;
+
+      --sz-xs:  1.625rem;
+      --sz-s:   1.875rem;
+      --sz-m:   2.125rem;
+      --sz-l:   2.5rem;
+      --sz-xl:  3rem;
+
+      --shadow-xs: 0 1px 4px -1px rgba(29,37,52,0.18);
+      --shadow-s:  0 2px 8px -1px rgba(29,37,52,0.14), 0 4px 16px -4px rgba(29,37,52,0.08);
+      --shadow-m:  0 4px 16px -2px rgba(29,37,52,0.16), 0 12px 32px -8px rgba(29,37,52,0.10);
+      --shadow-l:  0 8px 32px -4px rgba(29,37,52,0.20), 0 24px 56px -16px rgba(29,37,52,0.14);
+
+      --sidebar-w: 248px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      font-size: var(--fs-m);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--color-primary);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 0; }
+
+    .sidebar-brand {
+      padding: 28px 24px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .sidebar-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-mark {
+      width: 28px; height: 28px;
+      background: white;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900;
+      color: var(--color-primary);
+      letter-spacing: -0.05em;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 0.9375rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.38);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav { padding: 16px 0; flex: 1; }
+
+    .nav-group-label {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      padding: 16px 22px 6px;
+    }
+
+    .nav-group-label:first-child { padding-top: 8px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 22px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: color 0.12s, background 0.12s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+    }
+
+    .nav-item:hover { color: rgba(255,255,255,0.88); background: rgba(255,255,255,0.05); }
+
+    .nav-item.active {
+      color: white;
+      background: rgba(255,255,255,0.09);
+      border-left-color: rgba(255,255,255,0.6);
+      font-weight: 600;
+    }
+
+    .nav-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 16px 22px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ── MAIN ─────────────────────────────────── */
+    .main { margin-left: var(--sidebar-w); }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      background: var(--color-primary);
+      padding: 64px 72px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 100% at 90% -10%, rgba(255,255,255,0.045) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at -5% 110%, rgba(255,255,255,0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 5px 14px 5px 10px;
+      border-radius: var(--r-full);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+      font-weight: 900;
+      color: white;
+      letter-spacing: -0.045em;
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .muted { color: rgba(255,255,255,0.32); }
+
+    .hero-desc {
+      font-size: var(--fs-l);
+      color: rgba(255,255,255,0.55);
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .hero-stat {
+      flex: 1;
+      padding-right: 32px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      margin-right: 32px;
+    }
+
+    .hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+    .hero-stat-value {
+      font-size: 1.625rem;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.38);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* ── CONTENT AREA ─────────────────────────── */
+    .content { padding: 56px 72px 80px; }
+
+    section { margin-bottom: 80px; scroll-margin-top: 32px; }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 8px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .sec-num {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--color-text-disabled);
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--color-text-primary);
+    }
+
+    .sec-desc {
+      font-size: var(--fs-s);
+      color: var(--color-text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.65;
+      max-width: 680px;
+    }
+
+    /* ── CARD ─────────────────────────────────── */
+    .card {
+      background: var(--color-surface);
+      border-radius: var(--r-l);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    .card + .card { margin-top: 16px; }
+
+    .card-body { padding: 28px 32px; }
+
+    .card-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-disabled);
+      margin-bottom: 20px;
+    }
+
+    /* ── COLOR SWATCHES ───────────────────────── */
+    .color-group { margin-bottom: 36px; }
+
+    .color-group-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .color-group-desc {
+      font-size: 0.8125rem;
+      color: var(--color-text-tertiary);
+      margin-bottom: 14px;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch {
+      border-radius: var(--r-m);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .swatch:hover { box-shadow: var(--shadow-m); opacity: 0.93; }
+
+    .swatch-color { height: 72px; width: 100%; }
+
+    .swatch-body { padding: 10px 12px; background: white; }
+
+    .swatch-name {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+    }
+
+    .swatch-hex {
+      font-size: 0.6875rem;
+      color: var(--color-text-tertiary);
+      margin-top: 3px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .swatch-role {
+      font-size: 0.625rem;
+      color: var(--color-text-disabled);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* ── TYPOGRAPHY ───────────────────────────── */
+    .specimen-weights {
+      display: flex;
+      gap: 28px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .weight-item { text-align: center; }
+
+    .weight-glyph {
+      font-size: 2rem;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+
+    .weight-label {
+      font-size: 0.625rem;
+      color: var(--color-text-disabled);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .type-table { width: 100%; border-collapse: collapse; }
+
+    .type-table th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-disabled);
+      background: rgba(29,37,52,0.025);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .type-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+    }
+
+    .type-table tr:last-child td { border-bottom: none; }
+
+    /* ── SPACING ──────────────────────────────── */
+    .sp-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .sp-row:last-child { border-bottom: none; }
+
+    .sp-tag {
+      width: 32px;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      color: var(--color-text-primary);
+      flex-shrink: 0;
+    }
+
+    .sp-bar-wrap { flex: 1; }
+
+    .sp-bar {
+      height: 18px;
+      background: var(--color-primary);
+      border-radius: 4px;
+      opacity: 0.8;
+      transition: opacity 0.15s;
+    }
+
+    .sp-bar:hover { opacity: 1; }
+
+    .sp-px {
+      width: 36px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sp-rem {
+      width: 70px;
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sp-use {
+      width: 210px;
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── RADII ────────────────────────────────── */
+    .radii-grid {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .radii-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .radii-box {
+      width: 88px;
+      height: 88px;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      transition: transform 0.15s;
+      cursor: default;
+    }
+
+    .radii-box:hover { opacity: 0.82; }
+
+    .radii-label { text-align: center; }
+
+    .radii-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .radii-token {
+      font-size: 0.6875rem;
+      color: var(--color-text-tertiary);
+      margin-top: 3px;
+    }
+
+    .radii-use {
+      font-size: 0.6875rem;
+      color: var(--color-text-disabled);
+      margin-top: 2px;
+      max-width: 100px;
+      text-align: center;
+    }
+
+    /* ── SHADOWS ──────────────────────────────── */
+    .shadows-grid {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 16px 0 8px;
+    }
+
+    .shadow-card {
+      background: white;
+      border-radius: var(--r-l);
+      padding: 22px 24px;
+      text-align: center;
+      min-width: 140px;
+      border: 1px solid var(--color-border);
+    }
+
+    .shadow-name {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--color-text-primary);
+    }
+
+    .shadow-use {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ── SIZES ────────────────────────────────── */
+    .sizes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .size-block {
+      background: var(--color-primary);
+      border-radius: var(--r-m);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.625rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .size-info { display: flex; align-items: center; gap: 20px; }
+
+    .size-tag { font-size: 0.8125rem; font-weight: 800; width: 28px; color: var(--color-text-primary); }
+    .size-val { font-size: 0.875rem; color: var(--color-text-tertiary); min-width: 110px; }
+    .size-desc { font-size: 0.8125rem; color: var(--color-text-tertiary); }
+
+    /* ── BUTTONS ──────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: var(--sz-m);
+      padding: 0 18px;
+      border-radius: var(--r-m);
+      font-family: var(--font);
+      font-size: var(--fs-s);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: none;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary   { background: var(--color-primary); color: white; }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+
+    .btn-secondary { background: transparent; color: var(--color-primary); border: 1.5px solid rgba(29,37,52,0.25); }
+    .btn-secondary:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
+
+    .btn-tertiary  { background: transparent; color: var(--color-primary); }
+    .btn-tertiary:hover  { background: var(--color-primary-soft); }
+
+    .btn-error     { background: var(--color-error); color: white; }
+    .btn-error:hover { filter: brightness(0.88); }
+
+    .btn-success   { background: var(--color-success); color: white; }
+    .btn-success:hover { filter: brightness(0.88); }
+
+    .btn-sm  { height: var(--sz-s);  padding: 0 12px; font-size: var(--fs-xs); }
+    .btn-lg  { height: var(--sz-l);  padding: 0 24px; font-size: var(--fs-m); }
+    .btn-xl  { height: var(--sz-xl); padding: 0 32px; font-size: var(--fs-xl); }
+
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .btn-row:last-child { border-bottom: none; }
+
+    .btn-row-label {
+      width: 90px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-text-disabled);
+      flex-shrink: 0;
+    }
+
+    .btn-desc {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      margin-left: auto;
+    }
+
+    /* ── INPUTS ───────────────────────────────── */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field-label {
+      font-size: var(--fs-s);
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .field-input {
+      height: var(--sz-m);
+      padding: 0 12px;
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: var(--r-m);
+      font-family: var(--font);
+      font-size: var(--fs-m);
+      color: var(--color-text-primary);
+      background: white;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+      width: 100%;
+    }
+
+    .field-input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+
+    .field-input.is-error { border-color: var(--color-error); background: hsla(342,68%,51%,0.03); }
+    .field-input.is-error:focus { box-shadow: 0 0 0 3px var(--color-error-soft); }
+    .field-input.is-disabled { opacity: 0.5; cursor: not-allowed; background: #f4f5f8; }
+
+    .field-hint  { font-size: var(--fs-xs); color: var(--color-text-tertiary); }
+    .field-error { font-size: var(--fs-xs); color: var(--color-error-text); }
+
+    /* ── BADGES ───────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 10px;
+      border-radius: var(--r-full);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-default-soft    { background: rgba(29,37,52,0.08); color: var(--color-text-primary); }
+    .badge-success-soft    { background: var(--color-success-soft); color: var(--color-success-text); }
+    .badge-error-soft      { background: var(--color-error-soft); color: var(--color-error-text); }
+    .badge-warning-soft    { background: var(--color-warning-soft); color: var(--color-warning-text); }
+
+    .badge-default-filled  { background: var(--color-primary); color: white; }
+    .badge-success-filled  { background: var(--color-success); color: white; }
+    .badge-error-filled    { background: var(--color-error); color: white; }
+    .badge-warning-filled  { background: var(--color-warning); color: hsl(32,100%,22%); }
+
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* ── NOTIFICATIONS ────────────────────────── */
+    .notif {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--r-m);
+      border: 1.5px solid;
+      font-size: var(--fs-s);
+    }
+
+    .notif-icon {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .notif-title { font-weight: 700; display: block; margin-bottom: 2px; line-height: 1.3; }
+    .notif-text  { opacity: 0.8; }
+
+    .notif.info    { background: var(--color-primary-soft); border-color: rgba(29,37,52,0.14); color: var(--color-primary); }
+    .notif.success { background: var(--color-success-soft); border-color: rgba(8,136,64,0.22); color: var(--color-success-text); }
+    .notif.error   { background: var(--color-error-soft);   border-color: rgba(209,54,90,0.22); color: var(--color-error-text); }
+    .notif.warning { background: var(--color-warning-soft); border-color: rgba(200,160,0,0.35); color: var(--color-warning-text); }
+
+    .notif-list { display: flex; flex-direction: column; gap: 10px; }
+
+    /* ── UTILS ────────────────────────────────── */
+    code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.8125rem;
+      background: rgba(29,37,52,0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--color-text-primary);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 24px 0;
+    }
+
+    .subsec-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Context example table */
+    .context-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      background: #f8f9fc;
+      border-radius: var(--r-m);
+      font-size: var(--fs-s);
+    }
+
+    .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── ANIMATIONS ───────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.45s ease both;
+    }
+
+    /* ── BACKGROUNDS ─────────────────────────────── */
+    .bg-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .bg-preview {
+      border-radius: var(--r-l);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-s);
+    }
+
+    .bg-preview-canvas {
+      height: 220px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .bg-preview-card {
+      margin: 0 20px 20px;
+      border-radius: var(--r-l);
+      padding: 16px 20px;
+      width: calc(100% - 40px);
+    }
+
+    .bg-preview-card-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bg-preview-card-sub {
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+
+    .bg-preview-footer {
+      padding: 14px 18px;
+      background: white;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .bg-preview-footer-dark {
+      padding: 14px 18px;
+      background: rgba(29,37,52,0.95);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .bg-preview-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 2px;
+    }
+
+    .bg-preview-label-dark {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2px;
+    }
+
+    .bg-preview-value {
+      font-size: 0.6875rem;
+      color: var(--color-text-tertiary);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .bg-preview-value-dark {
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.35);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .bg-layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .bg-layer-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: rgba(29,37,52,0.025);
+      border-radius: var(--r-m);
+      border: 1px solid var(--color-border);
+    }
+
+    .bg-layer-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-s);
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .bg-layer-info { flex: 1; min-width: 0; }
+
+    .bg-layer-name {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .bg-layer-desc {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      margin-top: 2px;
+    }
+
+    .bg-layer-code {
+      font-size: 0.6875rem;
+      color: var(--color-text-disabled);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 320px;
+    }
+
+    /* ── DO'S & DON'TS ───────────────────────────── */
+    .dd-pair { margin-bottom: 40px; }
+
+    .dd-topic {
+      font-size: var(--fs-s);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 6px;
+    }
+
+    .dd-rule {
+      font-size: var(--fs-xs);
+      color: var(--color-text-tertiary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .dd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .dd-card {
+      border-radius: var(--r-l);
+      overflow: hidden;
+      border: 1.5px solid;
+    }
+
+    .dd-card.dont { border-color: var(--color-error-soft); }
+    .dd-card.do   { border-color: var(--color-success-soft); }
+
+    .dd-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dd-header.dont {
+      background: var(--color-error-soft);
+      color: var(--color-error-text);
+      border-bottom: 1px solid hsla(342,68%,51%,0.12);
+    }
+
+    .dd-header.do {
+      background: var(--color-success-soft);
+      color: var(--color-success-text);
+      border-bottom: 1px solid hsla(160,88%,27%,0.12);
+    }
+
+    .dd-icon {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .dd-icon.dont { background: var(--color-error-text); color: white; }
+    .dd-icon.do   { background: var(--color-success-text); color: white; }
+
+    .dd-body {
+      padding: 18px 18px 20px;
+      background: white;
+    }
+
+    .dd-caption {
+      font-size: var(--fs-xs);
+      color: var(--color-text-tertiary);
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* Demo sub-components */
+    .demo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .demo-field {
+      height: var(--sz-m);
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: var(--r-m);
+      padding: 0 12px;
+      font-family: var(--font);
+      font-size: var(--fs-m);
+      width: 100%;
+      background: white;
+      outline: none;
+      color: var(--color-text-primary);
+    }
+    .demo-field.error { border-color: var(--color-error); background: hsla(342,68%,51%,0.03); }
+    .demo-msg {
+      font-size: var(--fs-xs);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .flat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+      font-size: 0.6875rem;
+      font-weight: 600;
+    }
+
+    /* overflow menu demo */
+    .overflow-menu {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-m);
+      box-shadow: var(--shadow-m);
+      padding: 4px 0;
+      min-width: 160px;
+    }
+    .overflow-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: var(--fs-s);
+      color: var(--color-text-primary);
+      cursor: default;
+    }
+    .overflow-item:hover { background: var(--color-primary-soft); }
+    .overflow-item.danger { color: var(--color-error-text); }
+    .overflow-divider { height: 1px; background: var(--color-border); margin: 4px 0; }
+
+    /* ── GRIDS & LAYOUTS ─────────────────────────── */
+    .layout-section { margin-bottom: 32px; }
+
+    .layout-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .layout-desc {
+      font-size: var(--fs-xs);
+      color: var(--color-text-tertiary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .col-grid-demo {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      height: 32px;
+    }
+
+    .col-cell {
+      background: var(--color-primary);
+      border-radius: 3px;
+      opacity: 0.15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .col-cell.active { opacity: 0.9; color: white; }
+
+    .layout-diagram {
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-l);
+      overflow: hidden;
+      background: var(--color-bg);
+    }
+
+    .layout-diagram-inner {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 140px;
+    }
+
+    .layout-block {
+      background: rgba(29,37,52,0.08);
+      border-radius: var(--r-s);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      color: var(--color-text-disabled);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .layout-block.primary {
+      background: rgba(29,37,52,0.18);
+      color: rgba(29,37,52,0.7);
+    }
+
+    .layout-block.accent {
+      background: rgba(29,37,52,0.85);
+      color: white;
+    }
+
+    .layout-name {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .layout-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .layout-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .col-span-table { width: 100%; border-collapse: collapse; }
+    .col-span-table th {
+      background: rgba(29,37,52,0.025);
+      padding: 8px 14px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-disabled);
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+    }
+    .col-span-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--fs-s);
+      vertical-align: middle;
+    }
+    .col-span-table tr:last-child td { border-bottom: none; }
+
+    .span-bar {
+      height: 10px;
+      border-radius: 3px;
+      background: var(--color-primary);
+      opacity: 0.7;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(29,37,52,0.18); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(29,37,52,0.32); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // ── Data ────────────────────────────────────────────────
+    const colorGroups = [
+      {
+        title: "Brand / Primary",
+        desc: "The dark navy is the cornerstone of all primary interactions. Applied to buttons, navigation, headings, and any element requiring high authority.",
+        swatches: [
+          { name: "Primary",           hex: "#1D2534", css: "rgba(29,37,52,0.98)",          role: "Primary buttons, nav bg, headings" },
+          { name: "Primary Hover",     hex: "#2A3550", css: "#2A3550",                      role: "Hover & active states" },
+          { name: "Primary Soft",      hex: "rgba(29,37,52,0.08)", css: "rgba(29,37,52,0.08)", role: "Subtle fills, selections, hover bg" },
+          { name: "Primary Contrast",  hex: "#FFFFFF", css: "#FFFFFF",                      role: "Text on primary backgrounds", border: true },
+        ]
+      },
+      {
+        title: "Semantic",
+        desc: "Semantic colors communicate state and outcome. Always pair a filled variant with a soft background variant to avoid high-contrast fatigue.",
+        swatches: [
+          { name: "Error",          hex: "hsl(342,68%,51%)",          css: "var(--color-error)",          role: "Destructive actions, validation failure" },
+          { name: "Error Soft",     hex: "hsla(342,68%,51%,0.13)",    css: "var(--color-error-soft)",     role: "Error background fill" },
+          { name: "Success",        hex: "hsl(160,88%,27%)",          css: "var(--color-success)",        role: "Completion, positive confirmation" },
+          { name: "Success Soft",   hex: "hsla(160,88%,27%,0.14)",    css: "var(--color-success-soft)",   role: "Success background fill" },
+          { name: "Warning",        hex: "hsl(48,100%,50%)",          css: "var(--color-warning)",        role: "Caution, advisory states" },
+          { name: "Warning Soft",   hex: "hsla(48,100%,50%,0.25)",    css: "var(--color-warning-soft)",   role: "Warning background fill" },
+        ]
+      },
+      {
+        title: "Neutral",
+        desc: "All neutrals are derived from the primary color at varying opacity levels — ensuring harmonious tones that always relate back to brand.",
+        swatches: [
+          { name: "Background",     hex: "#EEF0F5",              css: "#EEF0F5",                    role: "Page / app background" },
+          { name: "Surface",        hex: "#FFFFFF",              css: "#FFFFFF",                    role: "Cards, panels, modals", border: true },
+          { name: "Text Primary",   hex: "rgba(29,37,52,0.98)", css: "rgba(29,37,52,0.98)",        role: "Body text, headings" },
+          { name: "Text Secondary", hex: "rgba(29,37,52,0.65)", css: "rgba(29,37,52,0.65)",        role: "Labels, supporting text" },
+          { name: "Text Tertiary",  hex: "rgba(29,37,52,0.45)", css: "rgba(29,37,52,0.45)",        role: "Placeholders, captions" },
+          { name: "Text Disabled",  hex: "rgba(29,37,52,0.28)", css: "rgba(29,37,52,0.28)",        role: "Disabled element text" },
+          { name: "Border",         hex: "rgba(29,37,52,0.10)", css: "rgba(29,37,52,0.10)",        role: "Dividers, card outlines" },
+          { name: "Border Strong",  hex: "rgba(29,37,52,0.20)", css: "rgba(29,37,52,0.20)",        role: "Input borders, emphasis" },
+        ]
+      },
+    ];
+
+    const typeScale = [
+      { size: "XXXL", px: "32px", rem: "2rem",      weight: "800–900", usage: "Display / hero titles" },
+      { size: "XXL",  px: "24px", rem: "1.5rem",    weight: "700–800", usage: "Section headings, modal titles" },
+      { size: "XL",   px: "20px", rem: "1.25rem",   weight: "600–700", usage: "Card headings, sub-sections" },
+      { size: "L",    px: "17px", rem: "1.0625rem", weight: "500–600", usage: "Large body, emphasized text" },
+      { size: "M",    px: "15px", rem: "0.9375rem", weight: "400–500", usage: "Body text — default" },
+      { size: "S",    px: "14px", rem: "0.875rem",  weight: "400–500", usage: "Labels, helper text" },
+      { size: "XS",   px: "12px", rem: "0.75rem",   weight: "400–700", usage: "Captions, badges, metadata" },
+    ];
+
+    const spacingData = [
+      { tag: "XS", px: "4px",  rem: "0.25rem", pct: 8,  use: "Icon gap, inline tight" },
+      { tag: "S",  px: "8px",  rem: "0.5rem",  pct: 18, use: "Between related elements" },
+      { tag: "M",  px: "16px", rem: "1rem",    pct: 40, use: "Default padding, gaps" },
+      { tag: "L",  px: "24px", rem: "1.5rem",  pct: 60, use: "Card padding, section gaps" },
+      { tag: "XL", px: "40px", rem: "2.5rem",  pct: 90, use: "Major layout spacing" },
+    ];
+
+    const radiiData = [
+      { name: "Small",  token: "--r-s",    value: "5px",   use: "Badges, chips, tags" },
+      { name: "Medium", token: "--r-m",    value: "7px",   use: "Buttons, inputs, selects" },
+      { name: "Large",  token: "--r-l",    value: "12px",  use: "Cards, panels, modals" },
+      { name: "Full",   token: "--r-full", value: "999px", use: "Pills, avatars" },
+    ];
+
+    const shadowData = [
+      { name: "XS", use: "Hover lift, tooltips",  css: "0 1px 4px -1px rgba(29,37,52,0.18)" },
+      { name: "S",  use: "Dropdowns, popovers",   css: "0 2px 8px -1px rgba(29,37,52,0.14), 0 4px 16px -4px rgba(29,37,52,0.08)" },
+      { name: "M",  use: "Cards, dialogs",        css: "0 4px 16px -2px rgba(29,37,52,0.16), 0 12px 32px -8px rgba(29,37,52,0.10)" },
+      { name: "L",  use: "Modals, overlays",      css: "0 8px 32px -4px rgba(29,37,52,0.20), 0 24px 56px -16px rgba(29,37,52,0.14)" },
+    ];
+
+    const sizeData = [
+      { tag: "XS", px: "26px", rem: "1.625rem", desc: "Compact/dense UI, tight lists" },
+      { tag: "S",  px: "30px", rem: "1.875rem", desc: "Secondary actions, small controls" },
+      { tag: "M",  px: "34px", rem: "2.125rem", desc: "Default — buttons, inputs, selects" },
+      { tag: "L",  px: "40px", rem: "2.5rem",   desc: "Prominent actions, search bars" },
+      { tag: "XL", px: "48px", rem: "3rem",      desc: "Hero CTAs, key actions" },
+    ];
+
+    const buttonVariants = [
+      { label: "Primary",   cls: "btn-primary",   desc: "Main CTA. One per view." },
+      { label: "Secondary", cls: "btn-secondary",  desc: "Alternative, lower-priority." },
+      { label: "Tertiary",  cls: "btn-tertiary",   desc: "Inline or low-emphasis." },
+      { label: "Error",     cls: "btn-error",      desc: "Destructive / irreversible." },
+      { label: "Success",   cls: "btn-success",    desc: "Confirm / complete." },
+    ];
+
+    const navGroups = [
+      { label: "Foundation", items: [
+        { id: "colors",      label: "Color System" },
+        { id: "backgrounds", label: "Backgrounds" },
+        { id: "typography",  label: "Typography" },
+        { id: "spacing",    label: "Spacing" },
+        { id: "radii",      label: "Border Radius" },
+        { id: "shadows",    label: "Shadows" },
+        { id: "sizes",      label: "Component Sizes" },
+      ]},
+      { label: "Components", items: [
+        { id: "buttons",       label: "Buttons" },
+        { id: "inputs",        label: "Input Fields" },
+        { id: "badges",        label: "Badges" },
+        { id: "notifications", label: "Notifications" },
+      ]},
+      { label: "Patterns", items: [
+        { id: "layouts",  label: "Grids & Layouts" },
+        { id: "dosdonts", label: "Do's & Don'ts" },
+      ]},
+    ];
+
+    // ── Sub-components ─────────────────────────────────────
+
+    function SectionHeader({ num, title, desc }) {
+      return (
+        <>
+          <div className="sec-header">
+            <span className="sec-num">{String(num).padStart(2, "0")}</span>
+            <h2 className="sec-title">{title}</h2>
+          </div>
+          {desc && <p className="sec-desc">{desc}</p>}
+        </>
+      );
+    }
+
+    function Swatch({ name, hex, css, role, border }) {
+      return (
+        <div className="swatch">
+          <div
+            className="swatch-color"
+            style={{ background: css, border: border ? "1px solid #eee" : undefined }}
+          />
+          <div className="swatch-body">
+            <div className="swatch-name">{name}</div>
+            <div className="swatch-hex">{hex}</div>
+            <div className="swatch-role">{role}</div>
+          </div>
+        </div>
+      );
+    }
+
+    // ── App ────────────────────────────────────────────────
+    function App() {
+      const [active, setActive] = useState("colors");
+
+      const scrollTo = (id) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActive(id);
+      };
+
+      useEffect(() => {
+        const allIds = navGroups.flatMap(g => g.items.map(i => i.id));
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) setActive(e.target.id);
+          });
+        }, { rootMargin: "-25% 0px -65% 0px" });
+        allIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div style={{ display: "flex" }}>
+
+          {/* ── Sidebar ── */}
+          <aside className="sidebar">
+            <div className="sidebar-brand">
+              <div className="sidebar-brand-logo">
+                <div className="brand-mark">SD</div>
+                <span className="brand-name">Sundevs</span>
+              </div>
+              <div className="brand-sub">UI Design Guidelines · v1.0</div>
+            </div>
+
+            <nav className="sidebar-nav">
+              {navGroups.map((group, gi) => (
+                <div key={gi}>
+                  <div className="nav-group-label">{group.label}</div>
+                  {group.items.map(item => (
+                    <button
+                      key={item.id}
+                      className={`nav-item${active === item.id ? " active" : ""}`}
+                      onClick={() => scrollTo(item.id)}
+                    >
+                      <span className="nav-dot" />
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </nav>
+
+            <div className="sidebar-footer">
+              Satoshi · Lumo Tokens<br />Updated April 2026
+            </div>
+          </aside>
+
+          {/* ── Main ── */}
+          <main className="main">
+
+            {/* Hero */}
+            <div className="hero">
+              <div className="hero-grid" />
+              <div className="hero-inner">
+                <div className="hero-pill">
+                  <div className="hero-pill-dot" />
+                  Sundevs Product Design
+                </div>
+                <h1>
+                  UI Design<br />
+                  <span className="muted">Guidelines</span>
+                </h1>
+                <p className="hero-desc">
+                  A unified design language for building consistent, accessible,
+                  and refined product interfaces across the Sundevs platform.
+                </p>
+                <div className="hero-stats">
+                  <div className="hero-stat">
+                    <div className="hero-stat-value">Satoshi</div>
+                    <div className="hero-stat-label">Primary typeface</div>
+                  </div>
+                  <div className="hero-stat">
+                    <div className="hero-stat-value">3</div>
+                    <div className="hero-stat-label">Radius tokens</div>
+                  </div>
+                  <div className="hero-stat">
+                    <div className="hero-stat-value">5</div>
+                    <div className="hero-stat-label">Spacing steps</div>
+                  </div>
+                  <div className="hero-stat">
+                    <div className="hero-stat-value">12+</div>
+                    <div className="hero-stat-label">Color roles</div>
+                  </div>
+                  <div className="hero-stat">
+                    <div className="hero-stat-value">4</div>
+                    <div className="hero-stat-label">Shadow levels</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Content ── */}
+            <div className="content">
+
+              {/* ─────── 01 COLORS ─────── */}
+              <section id="colors">
+                <SectionHeader
+                  num={1} title="Color System"
+                  desc="Colors are defined as semantic tokens — always use token names in code, never raw values. This ensures global changes propagate consistently and themes can be swapped without code changes."
+                />
+                {colorGroups.map((group, gi) => (
+                  <div key={gi} className="color-group">
+                    <div className="color-group-title">{group.title}</div>
+                    <div className="color-group-desc">{group.desc}</div>
+                    <div className="swatches">
+                      {group.swatches.map((sw, si) => <Swatch key={si} {...sw} />)}
+                    </div>
+                  </div>
+                ))}
+              </section>
+
+              {/* ─────── 02 BACKGROUNDS ─────── */}
+              <section id="backgrounds">
+                <SectionHeader
+                  num={2} title="Backgrounds & Gradients"
+                  desc="The page background uses a three-layer fixed gradient system derived from the Vaadin Lumo design tokens. It adapts fully between light and dark themes using CSS custom properties — no separate gradient values needed in product code."
+                />
+
+                {/* Live preview grid */}
+                <div className="bg-preview-grid">
+
+                  {/* Light mode */}
+                  <div className="bg-preview">
+                    <div className="bg-preview-canvas" style={{
+                      background: `
+                        radial-gradient(83% 132% at 76% 20%, transparent 84%, rgba(255,255,255,0.8) 100%),
+                        radial-gradient(50% 80% at 25% 70%, rgba(177,200,231,0.4) 0%, transparent 100%),
+                        linear-gradient(to bottom right, rgb(239,243,250) 20%, rgb(221,227,238) 50%, rgb(231,241,243) 100%)
+                      `,
+                    }}>
+                      <div className="bg-preview-card" style={{
+                        background: `radial-gradient(circle at 25% 0%, rgba(255,255,255,0.9), transparent 50%), rgba(250,250,250,0.7)`,
+                        backdropFilter: 'blur(8px)',
+                        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.6), 0 2px 12px rgba(29,37,52,0.08)',
+                      }}>
+                        <div className="bg-preview-card-title" style={{ color: '#1d2534' }}>Surface card</div>
+                        <div className="bg-preview-card-sub" style={{ color: '#1d2534' }}>--view-background · light</div>
+                      </div>
+                    </div>
+                    <div className="bg-preview-footer">
+                      <div className="bg-preview-label">Light Mode</div>
+                      <div className="bg-preview-value">hsl(220, 35%, base) · fixed attachment</div>
+                    </div>
+                  </div>
+
+                  {/* Dark mode */}
+                  <div className="bg-preview">
+                    <div className="bg-preview-canvas" style={{
+                      background: `
+                        radial-gradient(83% 132% at 76% 20%, transparent 84%, rgba(0,0,0,0.8) 100%),
+                        radial-gradient(50% 80% at 25% 70%, rgba(27,41,54,0.4) 0%, transparent 100%),
+                        linear-gradient(to bottom right, rgb(18,21,28) 20%, rgb(12,14,19) 50%, rgb(11,15,19) 100%)
+                      `,
+                    }}>
+                      <div className="bg-preview-card" style={{
+                        background: `radial-gradient(circle at 25% 0%, rgba(255,255,255,0.06), transparent 50%), rgba(29,37,52,0.55)`,
+                        backdropFilter: 'blur(8px)',
+                        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.07), 0 2px 12px rgba(0,0,0,0.3)',
+                      }}>
+                        <div className="bg-preview-card-title" style={{ color: 'rgba(255,255,255,0.92)' }}>Surface card</div>
+                        <div className="bg-preview-card-sub" style={{ color: 'rgba(255,255,255,0.45)' }}>--view-background · dark</div>
+                      </div>
+                    </div>
+                    <div className="bg-preview-footer-dark">
+                      <div className="bg-preview-label-dark">Dark Mode</div>
+                      <div className="bg-preview-value-dark">hsl(220, 22%, base) · fixed attachment</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Layer breakdown */}
+                <div className="card">
+                  <div className="card-body">
+                    <div className="card-label">Light Mode — Gradient Layers (stacked, front to back)</div>
+                    <div className="bg-layer-list">
+                      {[
+                        {
+                          name: "grad3 · Top-right glow",
+                          swatch: "radial-gradient(circle, rgba(255,255,255,0.8), rgba(255,255,255,0))",
+                          desc: "Radial: 83% × 132% at 76% 20% — soft white bloom fading in top-right corner",
+                          code: "radial-gradient(83% 132% at 76% 20%, transparent 84%, rgba(255,255,255,.8) 100%)",
+                        },
+                        {
+                          name: "grad2 · Bottom-left fill",
+                          swatch: "radial-gradient(circle, rgba(177,200,231,0.5), rgba(177,200,231,0))",
+                          desc: "Radial: 50% × 80% at 25% 70% — periwinkle-blue depth at 40% opacity",
+                          code: "radial-gradient(50% 80% at 25% 70%, rgba(177,200,231,.4) 0%, transparent 100%)",
+                        },
+                        {
+                          name: "grad1 · Directional sweep",
+                          swatch: "linear-gradient(to bottom right, rgb(239,243,250), rgb(221,227,238))",
+                          desc: "Linear: top-left → bottom-right — pale ice-blue (#EFF3FA) fading to cool mist (#E7F1F3)",
+                          code: "linear-gradient(to bottom right, #EFF3FA 20%, #DDE3EE 50%, #E7F1F3 100%)",
+                        },
+                        {
+                          name: "base · Solid fallback",
+                          swatch: "linear-gradient(rgb(221,227,238), rgb(221,227,238))",
+                          desc: "Solid base colour — shown if gradients fail or in forced-colors mode",
+                          code: "rgb(221, 227, 238)   ·   hsl(220, 35%, 90%)",
+                        },
+                      ].map((layer, i) => (
+                        <div key={i} className="bg-layer-row">
+                          <div className="bg-layer-swatch" style={{ background: layer.swatch }} />
+                          <div className="bg-layer-info">
+                            <div className="bg-layer-name">{layer.name}</div>
+                            <div className="bg-layer-desc">{layer.desc}</div>
+                            <div className="bg-layer-code">{layer.code}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="divider" />
+
+                    <div className="card-label">Dark Mode — Gradient Layers (stacked, front to back)</div>
+                    <div className="bg-layer-list">
+                      {[
+                        {
+                          name: "grad3 · Top-right vignette",
+                          swatch: "radial-gradient(circle, rgba(0,0,0,0.8), rgba(0,0,0,0))",
+                          desc: "Radial: 83% × 132% at 76% 20% — deep black vignette that deepens the top-right corner",
+                          code: "radial-gradient(83% 132% at 76% 20%, transparent 84%, rgba(0,0,0,.8) 100%)",
+                        },
+                        {
+                          name: "grad2 · Bottom-left depth",
+                          swatch: "radial-gradient(circle, rgba(27,41,54,0.5), rgba(27,41,54,0))",
+                          desc: "Radial: 50% × 80% at 25% 70% — dark navy-blue radial at 40% opacity",
+                          code: "radial-gradient(50% 80% at 25% 70%, rgba(27,41,54,.4) 0%, transparent 100%)",
+                        },
+                        {
+                          name: "grad1 · Directional sweep",
+                          swatch: "linear-gradient(to bottom right, rgb(18,21,28), rgb(11,15,19))",
+                          desc: "Linear: top-left → bottom-right — near-black navy (#12151C) to deep ink (#0B0F13)",
+                          code: "linear-gradient(to bottom right, #12151C 20%, #0C0E13 50%, #0B0F13 100%)",
+                        },
+                        {
+                          name: "base · Solid fallback",
+                          swatch: "linear-gradient(rgb(22,26,34), rgb(22,26,34))",
+                          desc: "Solid base colour — dark navy fallback",
+                          code: "rgb(22, 26, 34)   ·   hsl(220, 22%, 11%)",
+                        },
+                      ].map((layer, i) => (
+                        <div key={i} className="bg-layer-row">
+                          <div className="bg-layer-swatch" style={{ background: layer.swatch, border: '1px solid rgba(255,255,255,0.1)' }} />
+                          <div className="bg-layer-info">
+                            <div className="bg-layer-name">{layer.name}</div>
+                            <div className="bg-layer-desc">{layer.desc}</div>
+                            <div className="bg-layer-code">{layer.code}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="divider" />
+
+                    <div className="card-label">Surface / Card Background (--view-background)</div>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+                      {[
+                        {
+                          label: "Light", mode: "light",
+                          bg: "radial-gradient(circle at 25% 0%, rgba(255,255,255,0.9), transparent 50%), rgba(250,250,250,0.7)",
+                          shadow: "inset 0 0 0 1px rgba(255,255,255,0.6), 0 2px 12px rgba(29,37,52,0.08)",
+                          textColor: "#1d2534", subColor: "rgba(29,37,52,0.5)",
+                          wrapBg: "#DDE3EE",
+                          code: "radial-gradient(circle at 25% 0%, hsl(0 0% 100% / .3), transparent 50%), hsl(220 35% 100% / .8)",
+                        },
+                        {
+                          label: "Dark", mode: "dark",
+                          bg: "radial-gradient(circle at 25% 0%, rgba(255,255,255,0.06), transparent 50%), rgba(29,37,52,0.55)",
+                          shadow: "inset 0 0 0 1px rgba(255,255,255,0.07), 0 4px 16px rgba(0,0,0,0.4)",
+                          textColor: "rgba(255,255,255,0.92)", subColor: "rgba(255,255,255,0.4)",
+                          wrapBg: "#0C0E13",
+                          code: "radial-gradient(circle at 25% 0%, hsl(0 0% 54% / .1), transparent 50%), hsl(220 22% 13% / .7)",
+                        },
+                      ].map((v, i) => (
+                        <div key={i} style={{ borderRadius: 'var(--r-l)', overflow: 'hidden', border: '1px solid var(--color-border)' }}>
+                          <div style={{ background: v.wrapBg, padding: '20px 20px 0', height: 100, display: 'flex', alignItems: 'flex-end' }}>
+                            <div style={{
+                              background: v.bg, backdropFilter: 'blur(8px)',
+                              boxShadow: v.shadow,
+                              borderRadius: 'var(--r-l) var(--r-l) 0 0',
+                              padding: '14px 18px', width: '100%',
+                            }}>
+                              <div style={{ fontSize: '0.875rem', fontWeight: 700, color: v.textColor }}>Card surface</div>
+                              <div style={{ fontSize: '0.75rem', color: v.subColor, marginTop: 2 }}>--view-background · {v.label.toLowerCase()}</div>
+                            </div>
+                          </div>
+                          <div style={{ padding: '12px 16px', background: 'white', borderTop: '1px solid var(--color-border)' }}>
+                            <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-text-secondary)', marginBottom: 3 }}>{v.label} mode</div>
+                            <code style={{ fontSize: '0.625rem', wordBreak: 'break-all', lineHeight: 1.5 }}>{v.code}</code>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="divider" />
+
+                    <div className="card-label">Usage</div>
+                    <table className="type-table">
+                      <thead><tr><th>Token</th><th>Applied to</th><th>Notes</th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <td><code>--bg</code></td>
+                          <td style={{ color: 'var(--color-text-tertiary)' }}>html element</td>
+                          <td style={{ color: 'var(--color-text-tertiary)', fontSize: '0.8125rem' }}>background-attachment: fixed — stays anchored during scroll</td>
+                        </tr>
+                        <tr>
+                          <td><code>--view-background</code></td>
+                          <td style={{ color: 'var(--color-text-tertiary)' }}>Cards, panels, dialogs</td>
+                          <td style={{ color: 'var(--color-text-tertiary)', fontSize: '0.8125rem' }}>Semi-transparent — layers over --bg for depth</td>
+                        </tr>
+                        <tr>
+                          <td><code>--view-glow</code></td>
+                          <td style={{ color: 'var(--color-text-tertiary)' }}>Part of --view-background</td>
+                          <td style={{ color: 'var(--color-text-tertiary)', fontSize: '0.8125rem' }}>White radial bloom at top-left of each card surface</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 03 TYPOGRAPHY ─────── */}
+              <section id="typography">
+                <SectionHeader
+                  num={3} title="Typography"
+                  desc="Satoshi is chosen for its geometric precision, wide weight range, and distinctive character — qualities that balance authority with approachability. Use weight and size to create hierarchy, never relying on color alone."
+                />
+
+                {/* Specimen */}
+                <div className="card" style={{ marginBottom: 16 }}>
+                  <div className="card-body">
+                    <div className="card-label">Primary Typeface</div>
+                    <div style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 900, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--color-primary)" }}>
+                      Satoshi
+                    </div>
+                    <div style={{ fontSize: "var(--fs-l)", color: "var(--color-text-secondary)", marginTop: 10, maxWidth: 520 }}>
+                      A geometric sans-serif with expressive weight range. Fallback stack:{" "}
+                      <code>system-ui, ui-sans-serif, sans-serif</code>
+                    </div>
+                    <div style={{ fontSize: "var(--fs-m)", color: "var(--color-text-tertiary)", fontWeight: 400, marginTop: 12, letterSpacing: "0.01em", maxWidth: 560 }}>
+                      ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+                      abcdefghijklmnopqrstuvwxyz<br />
+                      0123456789 !@#$%&amp;()+-=
+                    </div>
+                    <div className="specimen-weights">
+                      {[["Light", 300], ["Regular", 400], ["Medium", 500], ["Bold", 700], ["Black", 900]].map(([label, w]) => (
+                        <div key={w} className="weight-item">
+                          <div className="weight-glyph" style={{ fontWeight: w }}>Aa</div>
+                          <div className="weight-label">{label} {w}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Scale table */}
+                <div className="card">
+                  <table className="type-table">
+                    <thead>
+                      <tr>
+                        <th>Scale</th>
+                        <th>Size</th>
+                        <th>Rem</th>
+                        <th>Weight</th>
+                        <th>Usage</th>
+                        <th>Preview</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {typeScale.map((t, i) => (
+                        <tr key={i}>
+                          <td><code>{t.size}</code></td>
+                          <td style={{ color: "var(--color-text-tertiary)" }}>{t.px}</td>
+                          <td><code>{t.rem}</code></td>
+                          <td style={{ color: "var(--color-text-tertiary)" }}>{t.weight}</td>
+                          <td style={{ color: "var(--color-text-tertiary)", fontSize: "0.8125rem" }}>{t.usage}</td>
+                          <td>
+                            <span style={{
+                              fontSize: t.rem,
+                              fontWeight: parseInt(t.weight.split("–")[1] || t.weight),
+                              color: "var(--color-primary)",
+                              lineHeight: 1.1,
+                              display: "block",
+                            }}>
+                              The quick brown fox
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              {/* ─────── 04 SPACING ─────── */}
+              <section id="spacing">
+                <SectionHeader
+                  num={4} title="Spacing System"
+                  desc="A 5-step scale rooted in multiples of 4px. Consistent spacing creates visual rhythm and makes layouts predictable across screen sizes and component densities."
+                />
+                <div className="card">
+                  <div className="card-body">
+                    {spacingData.map((s, i) => (
+                      <div key={i} className="sp-row">
+                        <span className="sp-tag">{s.tag}</span>
+                        <div className="sp-bar-wrap">
+                          <div className="sp-bar" style={{ width: `${s.pct}%` }} />
+                        </div>
+                        <span className="sp-px">{s.px}</span>
+                        <span className="sp-rem"><code>{s.rem}</code></span>
+                        <span className="sp-use">{s.use}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 05 BORDER RADIUS ─────── */}
+              <section id="radii">
+                <SectionHeader
+                  num={5} title="Border Radius"
+                  desc="Three semantic radius tokens create a consistent softness hierarchy. Larger containers use larger radii; compact inline elements use smaller ones. The full pill is reserved for tags, avatars, and status indicators."
+                />
+                <div className="card">
+                  <div className="card-body">
+                    <div className="radii-grid">
+                      {radiiData.map((r, i) => (
+                        <div key={i} className="radii-item">
+                          <div className="radii-box" style={{ borderRadius: r.value }}>
+                            {r.value}
+                          </div>
+                          <div className="radii-label">
+                            <div className="radii-name">{r.name}</div>
+                            <div className="radii-token"><code>{r.token}</code></div>
+                            <div className="radii-use">{r.use}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 06 SHADOWS ─────── */}
+              <section id="shadows">
+                <SectionHeader
+                  num={6} title="Shadows & Elevation"
+                  desc="Four shadow levels communicate depth and elevation. Avoid mixing shadow levels within a single stacking context. Prefer XS and S in most UI surfaces."
+                />
+                <div className="card">
+                  <div className="card-body">
+                    <div className="shadows-grid">
+                      {shadowData.map((s, i) => (
+                        <div key={i} className="shadow-card" style={{ boxShadow: s.css }}>
+                          <div className="shadow-name">{s.name}</div>
+                          <div className="shadow-use">{s.use}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="divider" />
+
+                    <div className="card-label">CSS Values</div>
+                    <table className="type-table">
+                      <thead>
+                        <tr><th>Token</th><th>CSS</th></tr>
+                      </thead>
+                      <tbody>
+                        {shadowData.map((s, i) => (
+                          <tr key={i}>
+                            <td><code>--shadow-{s.name.toLowerCase()}</code></td>
+                            <td style={{ fontSize: "0.75rem", color: "var(--color-text-tertiary)", wordBreak: "break-all" }}>{s.css}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 07 COMPONENT SIZES ─────── */}
+              <section id="sizes">
+                <SectionHeader
+                  num={7} title="Component Sizes"
+                  desc="A unified height scale for all interactive controls — buttons, inputs, selects, and toggles. Using size tokens ensures consistent touch targets (minimum 30px) and visual alignment across components."
+                />
+                <div className="card">
+                  <div className="card-body">
+                    <div className="sizes-list">
+                      {sizeData.map((s, i) => (
+                        <div key={i} className="size-row">
+                          <div
+                            className="size-block"
+                            style={{
+                              height: s.px,
+                              width: `${Math.max(48, parseInt(s.px) * 2.2)}px`,
+                            }}
+                          >
+                            {s.tag}
+                          </div>
+                          <div className="size-info">
+                            <span className="size-tag">{s.tag}</span>
+                            <span className="size-val">
+                              {s.px} · <code>{s.rem}</code>
+                            </span>
+                            <span className="size-desc">{s.desc}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 08 BUTTONS ─────── */}
+              <section id="buttons">
+                <SectionHeader
+                  num={8} title="Buttons"
+                  desc="The button hierarchy — Primary → Secondary → Tertiary — reflects decreasing visual weight. Place at most one Primary button per view. Use Error and Success variants only for confirming irreversible or critical actions."
+                />
+
+                <div className="card" style={{ marginBottom: 16 }}>
+                  <div className="card-body">
+                    <div className="card-label">Variants</div>
+                    {buttonVariants.map((v, i) => (
+                      <div key={i} className="btn-row">
+                        <span className="btn-row-label">{v.label}</span>
+                        <button className={`btn ${v.cls}`}>{v.label}</button>
+                        <button className={`btn ${v.cls}`} disabled>{v.label}</button>
+                        <span className="btn-desc">{v.desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="card">
+                  <div className="card-body">
+                    <div className="card-label">Sizes</div>
+                    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                      <button className="btn btn-primary btn-sm">Small</button>
+                      <button className="btn btn-primary">Medium</button>
+                      <button className="btn btn-primary btn-lg">Large</button>
+                      <button className="btn btn-primary btn-xl">X-Large</button>
+                    </div>
+
+                    <div className="divider" />
+
+                    <div className="card-label">All variants at Medium size</div>
+                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                      <button className="btn btn-primary">Primary</button>
+                      <button className="btn btn-secondary">Secondary</button>
+                      <button className="btn btn-tertiary">Tertiary</button>
+                      <button className="btn btn-error">Delete</button>
+                      <button className="btn btn-success">Confirm</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 09 INPUTS ─────── */}
+              <section id="inputs">
+                <SectionHeader
+                  num={9} title="Input Fields"
+                  desc="Inputs use a 1.5px border at border-radius M (7px). Focus states show a 3px offset ring in primary color. Error states shift border color to semantic error. Never rely only on color to indicate error — pair with an error message."
+                />
+                <div className="card">
+                  <div className="card-body">
+                    <div className="input-grid">
+
+                      <div className="field">
+                        <label className="field-label">Default</label>
+                        <input className="field-input" type="text" placeholder="Placeholder text" />
+                        <span className="field-hint">Helper text for additional context</span>
+                      </div>
+
+                      <div className="field">
+                        <label className="field-label">Focused</label>
+                        <input
+                          className="field-input"
+                          type="text"
+                          placeholder="Click to focus"
+                          style={{ borderColor: "var(--color-primary)", boxShadow: "0 0 0 3px rgba(29,37,52,0.08)" }}
+                        />
+                        <span className="field-hint">Primary-color ring on focus</span>
+                      </div>
+
+                      <div className="field">
+                        <label className="field-label">Error</label>
+                        <input className="field-input is-error" type="text" defaultValue="invalid.email" />
+                        <span className="field-error">Please enter a valid email address</span>
+                      </div>
+
+                      <div className="field">
+                        <label className="field-label">Disabled</label>
+                        <input className="field-input is-disabled" type="text" defaultValue="500.00 EUR" disabled />
+                        <span className="field-hint">Read-only / disabled state</span>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 10 BADGES ─────── */}
+              <section id="badges">
+                <SectionHeader
+                  num={10} title="Badges"
+                  desc="Badges label status, category, or count. Use soft badges in most contexts — reserve filled badges for high-visibility or standalone contexts. Always use uppercase text and limit to 1–2 words."
+                />
+                <div className="card">
+                  <div className="card-body">
+
+                    <div className="subsec-title">Soft (Outline)</div>
+                    <div className="badge-row" style={{ marginBottom: 24 }}>
+                      <span className="badge badge-default-soft">Default</span>
+                      <span className="badge badge-success-soft">Success</span>
+                      <span className="badge badge-error-soft">Error</span>
+                      <span className="badge badge-warning-soft">Warning</span>
+                    </div>
+
+                    <div className="divider" style={{ margin: "0 0 20px" }} />
+
+                    <div className="subsec-title">Filled</div>
+                    <div className="badge-row" style={{ marginBottom: 24 }}>
+                      <span className="badge badge-default-filled">Default</span>
+                      <span className="badge badge-success-filled">Success</span>
+                      <span className="badge badge-error-filled">Error</span>
+                      <span className="badge badge-warning-filled">Warning</span>
+                    </div>
+
+                    <div className="divider" style={{ margin: "0 0 20px" }} />
+
+                    <div className="subsec-title">In Context — User List</div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      {[
+                        { name: "Maria Santos",  email: "maria@sundevs.com",  role: "Admin",     status: "Active",   statusCls: "badge-success-filled" },
+                        { name: "James Okafor",  email: "james@sundevs.com",  role: "Developer", status: "Inactive", statusCls: "badge-default-soft" },
+                        { name: "Li Wei",        email: "li@sundevs.com",     role: "Designer",  status: "Pending",  statusCls: "badge-warning-soft" },
+                        { name: "Sara Müller",   email: "sara@sundevs.com",   role: "QA",        status: "Error",    statusCls: "badge-error-soft" },
+                      ].map((row, i) => (
+                        <div key={i} className="context-row">
+                          <div className="avatar">
+                            {row.name.split(" ").map(n => n[0]).join("")}
+                          </div>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontWeight: 600, fontSize: "var(--fs-s)" }}>{row.name}</div>
+                            <div style={{ fontSize: "var(--fs-xs)", color: "var(--color-text-tertiary)" }}>{row.email}</div>
+                          </div>
+                          <span className={`badge badge-default-soft`}>{row.role}</span>
+                          <span className={`badge ${row.statusCls}`}>{row.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 10 NOTIFICATIONS ─────── */}
+              <section id="notifications">
+                <SectionHeader
+                  num={11} title="Notifications"
+                  desc="Inline notifications surface contextual feedback without interrupting flow. Each maps to a semantic color. Show at most one notification at a time per context area. Always include a clear title and a concise message."
+                />
+                <div className="card">
+                  <div className="card-body">
+                    <div className="notif-list">
+                      <div className="notif info">
+                        <div className="notif-icon" style={{ background: "rgba(29,37,52,0.12)", color: "var(--color-primary)" }}>
+                          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v5"/><circle cx="8" cy="4.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+                        </div>
+                        <div>
+                          <span className="notif-title">Information</span>
+                          <span className="notif-text">This action will affect all team members in your workspace.</span>
+                        </div>
+                      </div>
+
+                      <div className="notif success">
+                        <div className="notif-icon" style={{ background: "hsla(160,88%,27%,0.15)", color: "var(--color-success-text)" }}>
+                          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8l3.5 3.5L13 5"/></svg>
+                        </div>
+                        <div>
+                          <span className="notif-title">Changes saved</span>
+                          <span className="notif-text">Your profile has been updated successfully.</span>
+                        </div>
+                      </div>
+
+                      <div className="notif error">
+                        <div className="notif-icon" style={{ background: "hsla(342,68%,51%,0.15)", color: "var(--color-error-text)" }}>
+                          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                        </div>
+                        <div>
+                          <span className="notif-title">Upload failed</span>
+                          <span className="notif-text">The file exceeds the maximum size limit of 10 MB. Please compress it and try again.</span>
+                        </div>
+                      </div>
+
+                      <div className="notif warning">
+                        <div className="notif-icon" style={{ background: "hsla(48,100%,50%,0.2)", color: "var(--color-warning-text)" }}>
+                          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2L14.5 13H1.5L8 2z"/><path d="M8 6v4"/><circle cx="8" cy="11.5" r="0.7" fill="currentColor" stroke="none"/></svg>
+                        </div>
+                        <div>
+                          <span className="notif-title">Session expiring</span>
+                          <span className="notif-text">Your session will expire in 5 minutes. Save your work to avoid losing changes.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </section>
+
+              {/* ─────── 12 GRIDS & LAYOUTS ─────── */}
+              <section id="layouts">
+                <SectionHeader
+                  num={12} title="Grids and Layouts"
+                  desc="All layouts use a 12-column grid with token-based gutters. Choose a layout pattern based on content density, not personal preference. Consistent spatial structure makes interfaces feel stable and trustworthy."
+                />
+
+                {/* 12-col grid */}
+                <div className="card" style={{ marginBottom: 16 }}>
+                  <div className="card-body">
+                    <div className="layout-section">
+                      <div className="layout-label">12-Column Grid</div>
+                      <div className="layout-desc">The base grid divides content into 12 equal columns with a 16px gutter (--sp-m). Columns collapse to 6 at medium and 1 at small viewports. Never use arbitrary pixel widths for layout columns.</div>
+                      <div className="col-grid-demo" style={{ marginBottom: 12 }}>
+                        {Array.from({ length: 12 }, (_, i) => (
+                          <div key={i} className="col-cell active" style={{ opacity: 0.75 }}>
+                            {i + 1}
+                          </div>
+                        ))}
+                      </div>
+                      <table className="col-span-table">
+                        <thead>
+                          <tr><th>Span</th><th>Columns</th><th>Use case</th><th>Visual</th></tr>
+                        </thead>
+                        <tbody>
+                          {[
+                            { span: "Full width", cols: "12 / 12", use: "Hero sections, data tables, full-bleed content", pct: 100 },
+                            { span: "Three-quarter", cols: "9 / 12", use: "Main content area with narrow sidebar", pct: 75 },
+                            { span: "Two-thirds", cols: "8 / 12", use: "Article body, form sections", pct: 66 },
+                            { span: "Half", cols: "6 / 12", use: "Side-by-side cards, split views", pct: 50 },
+                            { span: "One-third", cols: "4 / 12", use: "Feature cards, stat blocks", pct: 33 },
+                            { span: "Quarter", cols: "3 / 12", use: "Narrow sidebars, icon tiles", pct: 25 },
+                          ].map((r, i) => (
+                            <tr key={i}>
+                              <td style={{ fontWeight: 600 }}>{r.span}</td>
+                              <td><code>{r.cols}</code></td>
+                              <td style={{ color: "var(--color-text-tertiary)", fontSize: "0.8125rem" }}>{r.use}</td>
+                              <td style={{ width: 140 }}>
+                                <div className="span-bar" style={{ width: `${r.pct}%` }} />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Layout patterns */}
+                <div className="card">
+                  <div className="card-body">
+                    <div className="card-label">Page Layout Patterns</div>
+                    <div className="layout-grid-4" style={{ marginBottom: 28 }}>
+
+                      {/* Full width */}
+                      <div>
+                        <div className="layout-diagram">
+                          <div className="layout-diagram-inner">
+                            <div className="layout-block accent" style={{ height: 24 }}>Header</div>
+                            <div className="layout-block primary" style={{ flex: 1, minHeight: 60 }}>Content</div>
+                            <div className="layout-block" style={{ height: 18 }}>Footer</div>
+                          </div>
+                        </div>
+                        <div className="layout-name">Full Width</div>
+                        <div style={{ fontSize: "0.625rem", color: "var(--color-text-disabled)", textAlign: "center", marginTop: 2 }}>Tables, dashboards</div>
+                      </div>
+
+                      {/* Sidebar + content */}
+                      <div>
+                        <div className="layout-diagram">
+                          <div className="layout-diagram-inner">
+                            <div className="layout-block accent" style={{ height: 24 }}>Header</div>
+                            <div style={{ display: "flex", gap: 6, flex: 1 }}>
+                              <div className="layout-block primary" style={{ width: 40, flexShrink: 0, minHeight: 60 }}>Nav</div>
+                              <div className="layout-block" style={{ flex: 1 }}>Content</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="layout-name">Sidebar + Content</div>
+                        <div style={{ fontSize: "0.625rem", color: "var(--color-text-disabled)", textAlign: "center", marginTop: 2 }}>Apps, admin panels</div>
+                      </div>
+
+                      {/* Split */}
+                      <div>
+                        <div className="layout-diagram">
+                          <div className="layout-diagram-inner">
+                            <div className="layout-block accent" style={{ height: 24 }}>Header</div>
+                            <div style={{ display: "flex", gap: 6, flex: 1 }}>
+                              <div className="layout-block primary" style={{ flex: 1, minHeight: 60 }}>Main</div>
+                              <div className="layout-block" style={{ flex: 1 }}>Detail</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="layout-name">Master / Detail</div>
+                        <div style={{ fontSize: "0.625rem", color: "var(--color-text-disabled)", textAlign: "center", marginTop: 2 }}>List views, email</div>
+                      </div>
+
+                      {/* Centered */}
+                      <div>
+                        <div className="layout-diagram">
+                          <div className="layout-diagram-inner" style={{ alignItems: "center", justifyContent: "center" }}>
+                            <div className="layout-block accent" style={{ height: 24, width: "100%" }}>Header</div>
+                            <div className="layout-block primary" style={{ width: "70%", minHeight: 60 }}>Centered</div>
+                          </div>
+                        </div>
+                        <div className="layout-name">Centered Content</div>
+                        <div style={{ fontSize: "0.625rem", color: "var(--color-text-disabled)", textAlign: "center", marginTop: 2 }}>Forms, settings, auth</div>
+                      </div>
+                    </div>
+
+                    <div className="divider" />
+                    <div className="card-label">Card Grid Patterns</div>
+                    <div className="layout-grid-3" style={{ marginBottom: 24 }}>
+                      {[
+                        { cols: 2, label: "2-Column Grid", use: "Detail cards, stat blocks" },
+                        { cols: 3, label: "3-Column Grid", use: "Feature tiles, dashboards" },
+                        { cols: 4, label: "4-Column Grid", use: "Media thumbnails, compact tiles" },
+                      ].map((g, i) => (
+                        <div key={i}>
+                          <div className="layout-diagram">
+                            <div style={{ padding: 8, display: "grid", gridTemplateColumns: `repeat(${g.cols}, 1fr)`, gap: 5, background: "var(--color-bg)" }}>
+                              {Array.from({ length: g.cols * 2 }, (_, j) => (
+                                <div key={j} className="layout-block" style={{ height: 36, borderRadius: "var(--r-s)" }}>
+                                  {j === 0 ? "Card" : ""}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="layout-name">{g.label}</div>
+                          <div style={{ fontSize: "0.625rem", color: "var(--color-text-disabled)", textAlign: "center", marginTop: 2 }}>{g.use}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="divider" />
+                    <div className="card-label">Spacing Between Layout Regions</div>
+                    <table className="col-span-table">
+                      <thead>
+                        <tr><th>Region pair</th><th>Token</th><th>Value</th><th>Note</th></tr>
+                      </thead>
+                      <tbody>
+                        {[
+                          { pair: "Page edge padding", token: "--sp-xl", val: "40px", note: "Minimum outer gutter on desktop" },
+                          { pair: "Section to section", token: "--sp-xl", val: "40px", note: "Vertical gap between major content blocks" },
+                          { pair: "Card to card", token: "--sp-m", val: "16px", note: "Gap between sibling cards in a grid" },
+                          { pair: "Inside card padding", token: "--sp-l", val: "24px", note: "Consistent internal padding for all cards" },
+                          { pair: "Form field rows", token: "--sp-m", val: "16px", note: "Vertical gap between input rows" },
+                          { pair: "Inline element gap", token: "--sp-s", val: "8px", note: "Between icon and label, badge and text" },
+                        ].map((r, i) => (
+                          <tr key={i}>
+                            <td style={{ fontWeight: 600 }}>{r.pair}</td>
+                            <td><code>{r.token}</code></td>
+                            <td style={{ color: "var(--color-text-tertiary)" }}>{r.val}</td>
+                            <td style={{ color: "var(--color-text-tertiary)", fontSize: "0.8125rem" }}>{r.note}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              {/* ─────── 13 DOS & DONTS ─────── */}
+              <section id="dosdonts">
+                <SectionHeader
+                  num={13} title="Do's and Don'ts"
+                  desc="Concrete examples of correct and incorrect usage. Follow these patterns to maintain visual consistency, accessibility, and interaction quality across all Sundevs product surfaces."
+                />
+
+                {/* 1. Icons */}
+                <div className="dd-pair">
+                  <div className="dd-topic">Icons and Visual Indicators</div>
+                  <div className="dd-rule">Use flat, single-color icons from the Vaadin icon set. Avoid colorful emoji characters in UI elements — they render inconsistently across platforms and undermine visual hierarchy.</div>
+                  <div className="dd-grid">
+                    <div className="dd-card dont">
+                      <div className="dd-header dont">
+                        <div className="dd-icon dont">✕</div>
+                        Don't
+                      </div>
+                      <div className="dd-body">
+                        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                          {[
+                            { icon: "🟢", label: "Online", color: "rgba(29,37,52,0.08)", text: "rgba(29,37,52,0.98)" },
+                            { icon: "✅", label: "Task complete", color: "rgba(29,37,52,0.08)", text: "rgba(29,37,52,0.98)" },
+                            { icon: "🔴", label: "Error occurred", color: "rgba(29,37,52,0.08)", text: "rgba(29,37,52,0.98)" },
+                          ].map((item, i) => (
+                            <div key={i} className="flat-tag" style={{ background: item.color, color: item.text }}>
+                              <span>{item.icon}</span>
+                              <span>{item.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="dd-caption">Colorful emoji characters: inconsistent rendering, no size control</div>
+                      </div>
+                    </div>
+                    <div className="dd-card do">
+                      <div className="dd-header do">
+                        <div className="dd-icon do">✓</div>
+                        Do
+                      </div>
+                      <div className="dd-body">
+                        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                          {[
+                            { color: "var(--color-success-soft)", textColor: "var(--color-success-text)", dot: "var(--color-success)", label: "Online" },
+                            { color: "var(--color-primary-soft)", textColor: "var(--color-text-primary)", dot: "var(--color-primary)", label: "Task complete" },
+                            { color: "var(--color-error-soft)", textColor: "var(--color-error-text)", dot: "var(--color-error)", label: "Error occurred" },
+                          ].map((item, i) => (
+                            <div key={i} className="flat-tag" style={{ background: item.color, color: item.textColor }}>
+                              <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill={item.dot} /></svg>
+                              <span>{item.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="dd-caption">Flat semantic-color dots: sharp, consistent, scalable</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Button overflow */}
+                <div className="dd-pair">
+                  <div className="dd-topic">Action Buttons and Progressive Disclosure</div>
+                  <div className="dd-rule">Expose at most two actions prominently. Group secondary and destructive actions under a contextual overflow menu (three-dot button or Settings). A toolbar with five or more visible buttons overwhelms the user and flattens hierarchy.</div>
+                  <div className="dd-grid">
+                    <div className="dd-card dont">
+                      <div className="dd-header dont"><div className="dd-icon dont">✕</div>Don't</div>
+                      <div className="dd-body">
+                        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                          {["Edit", "Share", "Archive", "Export", "Duplicate", "Delete"].map((label, i) => (
+                            <button key={i} className={`btn ${label === "Delete" ? "btn-error" : "btn-secondary"} btn-sm`}>{label}</button>
+                          ))}
+                        </div>
+                        <div className="dd-caption">Six visible actions overwhelm; user cannot identify the primary task</div>
+                      </div>
+                    </div>
+                    <div className="dd-card do">
+                      <div className="dd-header do"><div className="dd-icon do">✓</div>Do</div>
+                      <div className="dd-body">
+                        <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+                          <button className="btn btn-primary btn-sm">Save changes</button>
+                          <div style={{ position: "relative" }}>
+                            <button className="btn btn-secondary btn-sm" style={{ padding: "0 10px" }}>
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                <circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/>
+                              </svg>
+                            </button>
+                            <div className="overflow-menu" style={{ position: "absolute", top: "calc(100% + 6px)", right: 0, zIndex: 10 }}>
+                              {[
+                                { label: "Share", icon: "M10 6L14 2M14 2H10M14 2V6" },
+                                { label: "Archive", icon: "M2 4h12v2H2zM4 6v8h8V6" },
+                                { label: "Export", icon: "M8 2v10M4 8l4 4 4-4" },
+                                { label: "Duplicate", icon: "M6 4H4v10h8v-2M6 2h6l2 2v8h-8z" },
+                              ].map((item, i) => (
+                                <div key={i} className="overflow-item">
+                                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.55 }}>
+                                    <path d={item.icon} />
+                                  </svg>
+                                  {item.label}
+                                </div>
+                              ))}
+                              <div className="overflow-divider" />
+                              <div className="overflow-item danger">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" style={{ opacity: 0.7 }}>
+                                  <path d="M4 4l8 8M12 4l-8 8"/>
+                                </svg>
+                                Delete
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="dd-caption">Primary action visible; secondary options grouped in overflow menu</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Hover animation */}
+                <div className="dd-pair">
+                  <div className="dd-topic">Hover Interactions</div>
+                  <div className="dd-rule">Interactive elements should respond to hover with a subtle background or opacity shift only. Moving elements on hover (translate, scale) causes visual instability and can trigger motion-sensitivity issues.</div>
+                  <div className="dd-grid">
+                    <div className="dd-card dont">
+                      <div className="dd-header dont"><div className="dd-icon dont">✕</div>Don't</div>
+                      <div className="dd-body">
+                        <div style={{ background: "rgba(29,37,52,0.03)", borderRadius: "var(--r-m)", padding: "12px 14px", marginBottom: 12, fontFamily: "'SF Mono','Fira Code',monospace", fontSize: "0.75rem", color: "var(--color-text-tertiary)", lineHeight: 1.7 }}>
+                          .btn:hover {"{"}<br />
+                          &nbsp;&nbsp;background: #2a3550;<br />
+                          &nbsp;&nbsp;<span style={{ color: "var(--color-error-text)", fontWeight: 700 }}>transform: translateY(-2px);</span><br />
+                          &nbsp;&nbsp;<span style={{ color: "var(--color-error-text)", fontWeight: 700 }}>box-shadow: 0 4px 12px ...;</span><br />
+                          {"}"}
+                        </div>
+                        <button className="btn btn-primary btn-sm" style={{ cursor: "default" }}>Hover me</button>
+                        <div className="dd-caption">Element jumps upward, causing layout shift and motion distraction</div>
+                      </div>
+                    </div>
+                    <div className="dd-card do">
+                      <div className="dd-header do"><div className="dd-icon do">✓</div>Do</div>
+                      <div className="dd-body">
+                        <div style={{ background: "rgba(29,37,52,0.03)", borderRadius: "var(--r-m)", padding: "12px 14px", marginBottom: 12, fontFamily: "'SF Mono','Fira Code',monospace", fontSize: "0.75rem", color: "var(--color-text-tertiary)", lineHeight: 1.7 }}>
+                          .btn:hover {"{"}<br />
+                          &nbsp;&nbsp;<span style={{ color: "var(--color-success-text)", fontWeight: 700 }}>background: #2a3550;</span><br />
+                          &nbsp;&nbsp;{/* no transform */}<br />
+                          {"}"}
+                        </div>
+                        <button className="btn btn-primary btn-sm" style={{ cursor: "default" }}>Hover me</button>
+                        <div className="dd-caption">Only background shifts; element stays in place, interaction feels calm</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4. Punctuation */}
+                <div className="dd-pair">
+                  <div className="dd-topic">Text Punctuation in UI Copy</div>
+                  <div className="dd-rule">Use standard punctuation: commas, colons, and semicolons. Never use double-hyphen characters as substitutes for em dashes in visible UI text. This makes copy appear informal and technically careless.</div>
+                  <div className="dd-grid">
+                    <div className="dd-card dont">
+                      <div className="dd-header dont"><div className="dd-icon dont">✕</div>Don't</div>
+                      <div className="dd-body">
+                        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                          {[
+                            "Search the list -- then filter by date -- then export.",
+                            "Select a file -- any format is supported -- and upload.",
+                            "Configure settings -- save -- then restart the service.",
+                          ].map((txt, i) => (
+                            <div key={i} style={{ fontSize: "var(--fs-s)", color: "var(--color-text-primary)", padding: "8px 12px", background: "var(--color-error-soft)", borderRadius: "var(--r-s)", borderLeft: "3px solid var(--color-error)" }}>
+                              {txt}
+                            </div>
+                          ))}
+                        </div>
+                        <div className="dd-caption">Double hyphens look unfinished and inconsistent with typographic standards</div>
+                      </div>
+                    </div>
+                    <div className="dd-card do">
+                      <div className="dd-header do"><div className="dd-icon do">✓</div>Do</div>
+                      <div className="dd-body">
+                        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                          {[
+                            "Search the list, filter by date, then export.",
+                            "Select a file (any format is supported) and upload.",
+                            "Configure settings, save, then restart the service.",
+                          ].map((txt, i) => (
+                            <div key={i} style={{ fontSize: "var(--fs-s)", color: "var(--color-text-primary)", padding: "8px 12px", background: "var(--color-success-soft)", borderRadius: "var(--r-s)", borderLeft: "3px solid var(--color-success)" }}>
+                              {txt}
+                            </div>
+                          ))}
+                        </div>
+                        <div className="dd-caption">Clean, comma-separated flow reads naturally and looks professional</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5. Error state */}
+                <div className="dd-pair">
+                  <div className="dd-topic">Form Error States</div>
+                  <div className="dd-rule">Never rely on color alone to communicate errors. Pair the error border with an icon and a plain-language message. This supports colorblind users and makes the problem immediately actionable.</div>
+                  <div className="dd-grid">
+                    <div className="dd-card dont">
+                      <div className="dd-header dont"><div className="dd-icon dont">✕</div>Don't</div>
+                      <div className="dd-body">
+                        <div className="field">
+                          <label className="field-label" style={{ fontSize: "var(--fs-s)" }}>Email address</label>
+                          <input className="demo-field error" type="text" defaultValue="not-an-email" readOnly />
+                        </div>
+                        <div className="dd-caption">Red border with no message: user cannot tell what is wrong or how to fix it</div>
+                      </div>
+                    </div>
+                    <div className="dd-card do">
+                      <div className="dd-header do"><div className="dd-icon do">✓</div>Do</div>
+                      <div className="dd-body">
+                        <div className="field">
+                          <label className="field-label" style={{ fontSize: "var(--fs-s)" }}>Email address</label>
+                          <input className="demo-field error" type="text" defaultValue="not-an-email" readOnly />
+                          <div className="demo-msg" style={{ color: "var(--color-error-text)" }}>
+                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                              <circle cx="8" cy="8" r="6.5"/><path d="M8 5v4"/><circle cx="8" cy="11.5" r="0.75" fill="currentColor"/>
+                            </svg>
+                            Please enter a valid email address
+                          </div>
+                        </div>
+                        <div className="dd-caption">Border, icon, and message together: scannable and actionable for all users</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </section>
+
+              {/* Footer */}
+              <div style={{
+                marginTop: 72,
+                paddingTop: 32,
+                borderTop: "1px solid var(--color-border)",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 16,
+              }}>
+                <div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+                    <div style={{ width: 24, height: 24, background: "var(--color-primary)", borderRadius: 5, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: "white" }}>SD</div>
+                    <span style={{ fontSize: "var(--fs-m)", fontWeight: 800, color: "var(--color-primary)", letterSpacing: "-0.02em" }}>Sundevs Design System</span>
+                  </div>
+                  <div style={{ fontSize: "var(--fs-xs)", color: "var(--color-text-disabled)" }}>
+                    Version 1.0 · Updated April 2026 · Built on Satoshi &amp; Lumo Design Tokens
+                  </div>
+                </div>
+                <div style={{ fontSize: "var(--fs-xs)", color: "var(--color-text-disabled)", textAlign: "right" }}>
+                  13 sections · 5 spacing steps<br />
+                  3 radius tokens · 4 shadow levels
+                </div>
+              </div>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
